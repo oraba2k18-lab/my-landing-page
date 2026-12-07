@@ -1,0 +1,373 @@
+:root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9; 
+    --muted: #94a3b8; 
+    --accent: #d08a4e;
+    --accent-hover: #e3a874;
+    --accent-deep: #8a4b1a;
+    --border: #334155;
+    --photo-size: clamp(80px, 15vw, 150px);
+}
+
+* { box-sizing: border-box; }
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+}
+
+.brand {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+/* General sections */
+section {
+    padding: 70px 20px;
+}
+
+section h2 {
+    margin: 0 0 30px;
+    font-size: 1.8rem;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--accent);
+    margin: 10px auto 0;
+}
+
+.tint { background: var(--surface); }
+
+.narrow {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Hero / carousel */
+#home { padding: 0; }
+
+#carousel {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 52px);
+    min-height: 380px;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#carousel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.carousel-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    z-index: 2;
+    width: 90%;
+    text-shadow: 2px 2px 5px black;
+    font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+}
+
+.carousel-text h1 { font-size: clamp(1.7rem, 5vw, 3.2rem); margin: 0.3em 0; }
+.carousel-text h2 { font-size: clamp(1.15rem, 3vw, 1.9rem); margin: 0; }
+.carousel-text h2::after { display: none; }
+.carousel-text p  { font-size: clamp(1rem, 2.4vw, 1.4rem); }
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 24px;
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    text-shadow: none;
+}
+
+.btn:hover { background: var(--text); }
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15, 23, 42, 0.6);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 3;
+    border-radius: 5px;
+}
+
+.arrow:hover { background: var(--accent); color: var(--bg); }
+
+.right { right: 15px; }
+
+.left-side {
+    position: static;
+}
+
+/* Left arrow mirrors the right one: same height, same 15px from the edge */
+.left-side .arrow {
+    left: 15px;
+}
+
+/* Profile photo sits just below the left arrow, left-aligned with it */
+.mini-profile {
+    position: absolute;
+    left: 15px;
+    top: calc(50% + 45px);
+    z-index: 3;
+    display: block;
+    width: var(--photo-size);
+    height: var(--photo-size);
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+}
+
+/* About + Skills side by side */
+.about-skills {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 40px 20px;
+}
+
+.about-skills section {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Skills (photos) */
+.skill-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0 auto;
+}
+
+.skill-photo {
+    margin: 0;
+    width: 110px;
+    background: var(--text);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    padding: 16px 8px 12px;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+    user-select: none;
+}
+
+.skill-photo:hover { transform: translateY(-6px); border-color: var(--accent); }
+
+.skill-photo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.skill-photo figcaption {
+    font-weight: bold;
+    color: var(--bg);
+}
+
+/* Skill percent bar (opens when a skill is clicked) */
+.skill-meter {
+    height: 0;
+    overflow: hidden;
+    background: #cbd5e1;
+    border-radius: 10px;
+    transition: height 0.3s, margin 0.3s;
+}
+
+.skill-fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.8s ease;
+}
+
+.skill-percent {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--accent-deep);
+    transition: max-height 0.3s, margin 0.3s;
+}
+
+.skill-photo.open .skill-meter {
+    height: 10px;
+    margin-top: 10px;
+}
+
+.skill-photo.open .skill-percent {
+    max-height: 30px;
+    margin-top: 6px;
+}
+
+/* Projects */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    padding-bottom: 16px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover { transform: translateY(-6px); border-color: var(--accent); }
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, var(--surface), var(--accent));
+}
+
+.card h3 { margin: 14px 16px 6px; }
+.card p  { margin: 0 16px; font-size: 0.95rem; color: var(--muted); }
+
+/* Contact */
+#contact {
+    background: var(--surface);
+    padding: 40px 20px;
+}
+
+#contact h2 { margin-bottom: 18px; }
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
+}
+
+.contact-list a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-list a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: var(--bg);
+    color: var(--muted);
+    border-top: 3px solid var(--accent);
+    padding: 16px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 0.9rem;
+    }
+
+    #carousel { height: calc(100vh - 80px); }
+
+    .arrow {
+        padding: 10px;
+        font-size: 18px;
+    }
+
+    section { padding: 50px 16px; }
+
+    .about-skills {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
