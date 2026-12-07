@@ -7,7 +7,7 @@
     --accent-hover: #e3a874;
     --accent-deep: #8a4b1a;
     --border: #334155;
-    --photo-size: clamp(80px, 15vw, 150px);
+    --photo-size: clamp(200px, 15vw, 150px);
 }
 
 * { box-sizing: border-box; }
@@ -176,7 +176,7 @@ section h2::after {
 /* Profile photo sits just below the left arrow, left-aligned with it */
 .mini-profile {
     position: absolute;
-    left: 15px;
+    left: 80px;
     top: calc(50% + 45px);
     z-index: 3;
     display: block;
