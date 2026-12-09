@@ -1,10 +1,10 @@
 :root {
     --bg: #0f172a;
     --surface: #1e293b;
-    --text: #f1f5f9; 
+    --text: ##f1f5f9; 
     --muted: #94a3b8; 
     --accent: #d08a4e;
-    --accent-hover: #e3a874;
+    --accent-hover: ##f9f7f4;
     --accent-deep: #8a4b1a;
     --border: #334155;
     --photo-size: clamp(200px, 15vw, 150px);
