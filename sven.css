@@ -1,7 +1,7 @@
 :root {
     --bg: #0f172a;
     --surface: #1e293b;
-    --text: ##f1f5f9; 
+    --text: #f1f5f9; 
     --muted: #94a3b8; 
     --accent: #d08a4e;
     --accent-hover: ##f9f7f4;
@@ -64,7 +64,7 @@ nav a:hover {
 
 /* General sections */
 section {
-    padding: 70px 20px;
+    padding: 70px 21px;
 }
 
 section h2 {
